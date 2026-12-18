@@ -10,7 +10,15 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew build
+      - name: Build
+        id: gradle
+        continue-on-error: true
+        run: set -o pipefail; ./gradlew build --stacktrace 2>&1 | tee gradle-build.log
+      - name: Report build failure
+        if: steps.gradle.outcome == 'failure'
+        run: |
+          tail -n 35 gradle-build.log | while IFS= read -r line; do echo "::error::$line"; done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: thrift
