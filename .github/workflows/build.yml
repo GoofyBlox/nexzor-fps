@@ -17,7 +17,8 @@ jobs:
       - name: Report build failure
         if: steps.gradle.outcome == 'failure'
         run: |
-          tail -n 35 gradle-build.log | while IFS= read -r line; do echo "::error::$line"; done
+          grep -n -E 'FAILURE:|What went wrong:|Could not resolve|Plugin \[|No matching variant|Could not find|Execution failed for task|Caused by:' gradle-build.log | head -n 20 | while IFS= read -r line; do echo "::error::$line"; done
+          tail -n 5 gradle-build.log | while IFS= read -r line; do echo "::error::$line"; done
           exit 1
       - uses: actions/upload-artifact@v4
         with:
