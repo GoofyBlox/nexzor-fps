@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "thrift",
+  "version": "${version}",
+  "name": "Thrift",
+  "description": "A client-side performance mod for Minecraft.",
+  "authors": ["Thrift contributors"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {"main": ["dev.thrift.Thrift"]},
+  "depends": {"fabricloader": ">=0.20.1", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*"}
+}

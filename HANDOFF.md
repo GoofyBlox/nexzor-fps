@@ -1,0 +1,5 @@
+# Handoff
+
+The requested finished mod could not be produced in this environment. No Java runtime or compiler is installed (`java: command not found`), and this environment has no configured `/usr/lib/jvm`. The Fabric website is unreachable from the sandbox. The official Fabric example repository was reachable through GitHub and its `1.21.11` branch was used as the project scaffold. Its checked-in `gradle.properties` provided Minecraft 1.21.11, Loader 0.20.1, Loom 1.19-SNAPSHOT, and Fabric API 0.141.7+1.21.11. There was no compiler output because Gradle could not start without Java. `genSources`, build, clean build, and runClient therefore could not be run. No distributable jar is claimed.
+
+The build.yml is a cloud-build backup. The feature set, config UI, config file, command, keybind, and all performance behavior remain unimplemented. Do not install this project as the requested performance mod. A successful Java 21 build and mapped-source review are prerequisites before adding features.
